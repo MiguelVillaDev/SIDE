@@ -1,0 +1,26 @@
+version: '3.3'
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=side_db
+      - POSTGRES_USER=miguel
+      - POSTGRES_PASSWORD=Miguel2
+    ports:
+      - 5432:5432
+      #ya que docker es un sistema sin estado, lo que indica que todo cambio hecho se borrará
+      #es necesario definir un volumes para persistir la información
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=root
+    ports:
+      - 5050:80
+    
+    depends_on:
+      - postgres
